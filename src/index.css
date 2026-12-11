@@ -1,0 +1,59 @@
+:root {
+  --bg: #0b0f1a;
+  --panel: #151a2b;
+  --panel2: #1d2338;
+  --text: #e6e9f2;
+  --muted: #9aa3bf;
+  --accent: #7c5cff;
+  --accent2: #3dd6c6;
+  --danger: #ff5c7a;
+  --border: #2a3150;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; background: var(--bg); color: var(--text); }
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap');
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.header { padding: 16px 24px; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.header h1 { margin: 0; font-size: 18px; }
+.status { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--panel2); }
+.status.ready { color: var(--accent2); }
+.status.loading { color: #ffd166; }
+.status.error { color: var(--danger); }
+.main { display: grid; grid-template-columns: 360px 1fr; gap: 16px; padding: 16px; flex: 1; }
+@media (max-width: 900px) { .main { grid-template-columns: 1fr; } }
+.controls { display: flex; flex-direction: column; gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.card h2 { margin: 0 0 10px; font-size: 15px; }
+.upload { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--accent); color: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.upload input { display: none; }
+.info { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.field label { font-size: 13px; color: var(--muted); }
+.field input[type=number], .field input[type=range] { width: 100%; }
+.field input[type=number] { padding: 8px; background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); }
+.row { display: flex; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.progress { height: 8px; background: var(--panel2); border-radius: 4px; overflow: hidden; margin-top: 10px; }
+.bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .2s; }
+.success { margin-top: 10px; display: flex; align-items: center; gap: 8px; color: var(--accent2); flex-wrap: wrap; }
+.msg { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.preview { display: flex; flex-direction: column; gap: 12px; }
+.preview-box { background: #000; border: 1px solid var(--border); border-radius: 12px; min-height: 300px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.preview-box canvas { max-width: 100%; max-height: 70vh; }
+.placeholder { color: var(--muted); }
+.export-preview video { width: 100%; border-radius: 12px; border: 1px solid var(--border); }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.progress-row { padding: 8px 24px; background: var(--panel); border-bottom: 1px solid var(--border); }
+.progress-label { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.select { width: 100%; padding: 8px; background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: inherit; }
+.btn.icon { padding: 8px; }
+
+.chat-box { max-height: 160px; overflow-y: auto; margin-bottom: 8px; padding: 8px; background: var(--panel2); border-radius: 8px; }
+.chat-msg { margin: 4px 0; padding: 6px 8px; border-radius: 6px; font-size: 13px; }
+.chat-msg.user { background: #1f2937; text-align: right; }
+.chat-msg.ai { background: #0f2a1a; color: #a7f3d0; }
